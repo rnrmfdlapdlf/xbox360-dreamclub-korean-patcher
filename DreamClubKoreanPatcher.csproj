@@ -37,6 +37,10 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="MainForm.cs" />
+    <Compile Include="UiTheme.cs" />
+    <Compile Include="GameSource.cs" />
+    <Compile Include="GodImageReader.cs" />
+    <Compile Include="XexToolValidator.cs" />
     <Compile Include="PatchRunner.cs" />
     <Compile Include="TitleUpdatePackage.cs" />
     <Compile Include="UpdatedExecutableLayout.cs" />

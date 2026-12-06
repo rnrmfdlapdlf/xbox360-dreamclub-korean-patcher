@@ -45,7 +45,8 @@ namespace DreamClubKoreanPatcher
             RunWithReference(gameRoot, xexTool, outputIso, workRoot, null);
         }
 
-        public void RunWithReference(string gameRoot, string xexTool, string outputIso, string workRoot, string referenceXex, bool karaokeAlwaysApprove = false, bool karaokeNoScoreLoss = false)
+        // 패치된 게임 폴더(staging) 경로를 돌려준다. outputIso가 null이면 ISO를 만들지 않는다.
+        public string RunWithReference(string gameRoot, string xexTool, string outputIso, string workRoot, string referenceXex, bool karaokeAlwaysApprove = false, bool karaokeNoScoreLoss = false)
         {
             updatedLayout = null;
             string inputRoot = MakeDirectory(workRoot, "input");
@@ -255,8 +256,9 @@ namespace DreamClubKoreanPatcher
             Progress(84);
 
             TimedStep("게임 파일 복사(ISO 준비)", () => StageGame(gameRoot, patchedRoot, stagingRoot, scenarios));
-            Repack(stagingRoot, outputIso);
+            if (outputIso != null) Repack(stagingRoot, outputIso);
             Progress(99);
+            return stagingRoot;
         }
 
         private string PatchMailChain(string xexRoot, string inputRoot, string globalMap)

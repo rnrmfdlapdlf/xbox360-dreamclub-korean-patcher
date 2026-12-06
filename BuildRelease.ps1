@@ -50,6 +50,8 @@ foreach ($fontAsset in @("Gaegu-Regular.ttf", "NotoSansKR-Regular.ttf", "Gaegu-O
     Copy-Item -LiteralPath (Join-Path $workspace "font_220929\drunk\$fontAsset") -Destination $fontsRoot
 }
 Copy-Item -LiteralPath (Join-Path $workspace "tools\exiso.exe") -Destination $runtimeRoot
+Copy-Item -LiteralPath (Join-Path $workspace "tools\iso2god.exe") -Destination $runtimeRoot
+Copy-Item -LiteralPath (Join-Path $workspace "tools\xextool.exe") -Destination $runtimeRoot
 
 $fontSource = Get-Content -Raw -Encoding UTF8 -LiteralPath `
     (Join-Path $workspace "tools-src\DreamClubKoreanPatcher\Program.cs")
@@ -74,6 +76,10 @@ $sources = @(
     $buildVersionSource,
     (Join-Path $projectRoot "Program.cs"),
     (Join-Path $projectRoot "MainForm.cs"),
+    (Join-Path $projectRoot "UiTheme.cs"),
+    (Join-Path $projectRoot "GameSource.cs"),
+    (Join-Path $projectRoot "GodImageReader.cs"),
+    (Join-Path $projectRoot "XexToolValidator.cs"),
     (Join-Path $projectRoot "PatchRunner.cs"),
     (Join-Path $projectRoot "TitleUpdatePackage.cs"),
     (Join-Path $projectRoot "UpdatedExecutableLayout.cs"),
