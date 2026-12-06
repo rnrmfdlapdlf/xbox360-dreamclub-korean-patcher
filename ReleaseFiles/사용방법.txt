@@ -1,0 +1,54 @@
+[준비물]
+
+1) 드림클럽 본편 원본 게임 (ISO 파일 / XEX 폴더 / GOD 폴더)
+
+
+[사용방법]
+
+1) 프로그램을 실행시킵니다.
+
+2) 원본 게임을 드래그 & 드롭 합니다.
+   - TU 파일을 함께 넣으면 타이틀 업데이트가 자동으로 반영됩니다.
+   - DLC 폴더를 함께 넣으면 DLC도 패치합니다.
+
+3) 출력 형식(ISO / GOD / XEX)을 선택합니다.
+
+4) [한글 패치] 버튼을 눌러 패치를 진행 합니다.
+
+5) 결과물은 원본 게임과 같은 경로에 저장됩니다.
+   - ISO: _repacked 이름이 추가된 iso 파일
+   - GOD: _GOD 이름이 추가된 폴더
+   - XEX: _XEX 이름이 추가된 폴더
+   - DLC: _repacked 이름이 추가된 폴더
+
+
+[면책조항]
+
+본 프로젝트는 비영리 목적의 팬 번역 프로젝트이며, 원작의 저작권은 해당 권리자에게 있습니다.
+
+본 프로젝트는 게임 데이터, 실행 파일 또는 기타 저작권이 있는 원본 데이터를 포함하거나 배포하지 않습니다.
+
+패치를 사용하려면 사용자가 합법적으로 취득한 원본 게임이 필요합니다.
+
+프로젝트 운영자는 본 패치의 사용으로 인해 발생하는 어떠한 손해나 문제에 대해서도 책임을 지지 않습니다.
+
+권리자의 요청이 있을 경우 본 프로젝트는 관련 자료의 공개를 중단하거나 삭제하는 등 필요한 조치를 취할 수 있습니다.
+
+
+[라이선스]
+
+이 프로그램은 MIT License를 따릅니다. 자세한 내용은 docs\LICENSE.txt 파일을 참고해 주세요.
+
+Copyright (c) 2026 Gideon
+
+이 프로그램은 아래 서드 파티 구성요소를 포함하고 있으며, 각 구성요소는 해당 저작권자의 라이선스를 따릅니다.
+
+- 경기천년체 (한글 폰트): © GYEONGGI PROVINCE. All Rights Reserved.
+- Gaegu, Noto Sans KR (취한 상태 한글 폰트): SIL Open Font License 1.1
+- extract-xiso (ISO 해제·재생성): Copyright (c) 2003 in, BSD License
+- iso2god-rs (GOD 변환): Copyright (c) 2023 Ilia Pozdnyakov, MIT License
+- XexTool v6.3 (XEX 처리): xorloser
+
+This product includes software developed by in <in@fishtank.com>.
+
+각 구성요소의 라이선스 전문은 docs\THIRD_PARTY_NOTICES.txt 파일을 참고해 주세요.

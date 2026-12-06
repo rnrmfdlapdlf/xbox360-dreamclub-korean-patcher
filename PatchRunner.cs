@@ -28,12 +28,14 @@ namespace DreamClubKoreanPatcher
         public event Action<int> ProgressChanged;
 
         private readonly string applicationRoot;
-        private readonly string runtimeRoot;
+        private readonly string fontsRoot;
+        private readonly string toolsRoot;
 
         public PatchRunner(string applicationRoot)
         {
             this.applicationRoot = applicationRoot;
-            runtimeRoot = Path.Combine(applicationRoot, "Runtime");
+            fontsRoot = Path.Combine(applicationRoot, "Assets", "Fonts");
+            toolsRoot = Path.Combine(applicationRoot, "Assets", "Tools");
         }
 
         // 원본(ISO / XEX 폴더 / GOD)을 패치해 고른 형식으로 원본 옆에 저장하고, 만든 결과물 경로를 돌려준다.
@@ -45,14 +47,14 @@ namespace DreamClubKoreanPatcher
             if (!request.OutputIso && !request.OutputGod && !request.OutputXex)
                 throw new InvalidOperationException("출력 형식을 하나 이상 선택해 주세요.");
 
-            string exiso = Path.Combine(runtimeRoot, "exiso.exe");
-            string iso2god = Path.Combine(runtimeRoot, "iso2god.exe");
+            string exiso = Path.Combine(toolsRoot, "exiso.exe");
+            string iso2god = Path.Combine(toolsRoot, "iso2god.exe");
             RequireFile(exiso, "XISO 도구");
             if (request.OutputGod) RequireFile(iso2god, "GOD 변환 도구");
-            RequireFile(Path.Combine(runtimeRoot, "Fonts", "title_Medium.ttf"), "글꼴 에셋");
-            RequireFile(Path.Combine(runtimeRoot, "Fonts", "title_Bold.ttf"), "글꼴 에셋");
-            RequireFile(Path.Combine(runtimeRoot, "Fonts", "Gaegu-Regular.ttf"), "취한 상태 글꼴");
-            RequireFile(Path.Combine(runtimeRoot, "Fonts", "NotoSansKR-Regular.ttf"), "보완 글꼴");
+            RequireFile(Path.Combine(fontsRoot, "title_Medium.ttf"), "글꼴 에셋");
+            RequireFile(Path.Combine(fontsRoot, "title_Bold.ttf"), "글꼴 에셋");
+            RequireFile(Path.Combine(fontsRoot, "Gaegu-Regular.ttf"), "취한 상태 글꼴");
+            RequireFile(Path.Combine(fontsRoot, "NotoSansKR-Regular.ttf"), "보완 글꼴");
             RequireFile(request.XexToolPath, "xextool.exe");
             ReportProgress(2);
 
@@ -116,7 +118,7 @@ namespace DreamClubKoreanPatcher
                     Log("ISO를 GOD 형식으로 변환 중...");
                     ReportProgress(90);
                     Directory.CreateDirectory(godDirectory);
-                    RunProcess(iso2god, Quote(isoPath) + " " + Quote(godDirectory), runtimeRoot, true);
+                    RunProcess(iso2god, Quote(isoPath) + " " + Quote(godDirectory), toolsRoot, true);
                     if (Directory.GetFiles(godDirectory, "*", SearchOption.AllDirectories).Length == 0)
                         throw new InvalidOperationException("GOD 변환 결과가 비어 있습니다.");
                     outputs.Add(godDirectory);

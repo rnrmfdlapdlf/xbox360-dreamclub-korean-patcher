@@ -29,9 +29,9 @@ namespace DreamClubKoreanPatcher
         private GameSource selectedSource;
         private string selectedTitleUpdatePath;
         private readonly List<string> selectedDlcFolders = new List<string>();
-        // xextool.exe 6.3은 Runtime 폴더에 함께 들어 있다.
+        // xextool.exe 6.3은 Assets\Tools에 함께 들어 있다.
         private readonly string bundledXexToolPath = Path.Combine(
-            AppDomain.CurrentDomain.BaseDirectory, Path.Combine("Runtime", "xextool.exe"));
+            AppDomain.CurrentDomain.BaseDirectory, Path.Combine("Assets", Path.Combine("Tools", "xextool.exe")));
         private BackgroundWorker patchWorker;
 
         private sealed class PatchProgressUpdate
@@ -50,7 +50,7 @@ namespace DreamClubKoreanPatcher
         {
             UiTheme.LoadTitleFont(Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory,
-                Path.Combine("Runtime", Path.Combine("Fonts", "title_Medium.ttf"))));
+                Path.Combine("Assets", Path.Combine("Fonts", "title_Medium.ttf"))));
 
             Text = "드림클럽 한글 패치";
             Font = new Font("Malgun Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
@@ -562,7 +562,7 @@ namespace DreamClubKoreanPatcher
                 if (!XexToolValidator.IsSupported(bundledXexToolPath, out detectedXexToolVersion))
                 {
                     SetStatus(String.IsNullOrEmpty(detectedXexToolVersion)
-                        ? "내장 xextool.exe 6.3을 확인할 수 없습니다. Runtime 폴더를 확인해 주세요."
+                        ? "내장 xextool.exe 6.3을 확인할 수 없습니다. Assets\\Tools 폴더를 확인해 주세요."
                         : "내장 xextool.exe가 6.3 버전이 아닙니다. 감지된 버전: " + detectedXexToolVersion);
                     return;
                 }

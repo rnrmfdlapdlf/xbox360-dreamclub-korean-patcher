@@ -7,8 +7,8 @@ $projectRoot = [IO.Path]::GetFullPath($PSScriptRoot)
 $workspace = Split-Path -Parent $projectRoot
 $outputRoot = Join-Path $projectRoot "bin\Release"
 $assetsRoot = Join-Path $outputRoot "Assets"
-$runtimeRoot = Join-Path $outputRoot "Runtime"
-$fontsRoot = Join-Path $runtimeRoot "Fonts"
+$fontsRoot = Join-Path $assetsRoot "Fonts"
+$toolsRoot = Join-Path $assetsRoot "Tools"
 $generatedRoot = Join-Path $projectRoot "obj\ReleaseGenerated"
 
 function Remove-GeneratedDirectory {
@@ -29,7 +29,7 @@ Remove-GeneratedDirectory $generatedRoot (Join-Path $projectRoot "obj")
 Remove-GeneratedDirectory (Join-Path $projectRoot "dist\DreamClubKoreanPatcher") `
     (Join-Path $projectRoot "dist")
 
-foreach ($directory in @($outputRoot, $assetsRoot, $runtimeRoot, $fontsRoot, $generatedRoot)) {
+foreach ($directory in @($outputRoot, $assetsRoot, $toolsRoot, $fontsRoot, $generatedRoot)) {
     New-Item -ItemType Directory -Path $directory -Force | Out-Null
 }
 
@@ -46,12 +46,12 @@ if ($LASTEXITCODE -ne 0) { throw "Asset packaging failed with exit code $LASTEXI
 
 Copy-Item -LiteralPath (Join-Path $workspace "font_220929\title_Medium.ttf") -Destination $fontsRoot
 Copy-Item -LiteralPath (Join-Path $workspace "font_220929\title_Bold.ttf") -Destination $fontsRoot
-foreach ($fontAsset in @("Gaegu-Regular.ttf", "NotoSansKR-Regular.ttf", "Gaegu-OFL.txt", "NotoSansKR-OFL.txt")) {
+foreach ($fontAsset in @("Gaegu-Regular.ttf", "NotoSansKR-Regular.ttf")) {
     Copy-Item -LiteralPath (Join-Path $workspace "font_220929\drunk\$fontAsset") -Destination $fontsRoot
 }
-Copy-Item -LiteralPath (Join-Path $workspace "tools\exiso.exe") -Destination $runtimeRoot
-Copy-Item -LiteralPath (Join-Path $workspace "tools\iso2god.exe") -Destination $runtimeRoot
-Copy-Item -LiteralPath (Join-Path $workspace "tools\xextool.exe") -Destination $runtimeRoot
+Copy-Item -LiteralPath (Join-Path $workspace "tools\exiso.exe") -Destination $toolsRoot
+Copy-Item -LiteralPath (Join-Path $workspace "tools\iso2god.exe") -Destination $toolsRoot
+Copy-Item -LiteralPath (Join-Path $workspace "tools\xextool.exe") -Destination $toolsRoot
 
 $fontSource = Get-Content -Raw -Encoding UTF8 -LiteralPath `
     (Join-Path $workspace "tools-src\DreamClubKoreanPatcher\Program.cs")
@@ -127,15 +127,26 @@ if ($LASTEXITCODE -ne 0) { throw "C# build failed with exit code $LASTEXITCODE" 
 
 Copy-Item -LiteralPath (Join-Path $projectRoot "App.config") `
     -Destination (Join-Path $outputRoot "DreamClubKoreanPatcher.exe.config")
-Copy-Item -LiteralPath (Join-Path $projectRoot "README.md") -Destination $outputRoot
-Copy-Item -LiteralPath (Join-Path $projectRoot "LICENSE") -Destination $outputRoot
+# 배포 폴더 문서는 아이돌마스터 패처와 같은 구성: 사용방법.txt, docs\LICENSE.txt, docs\THIRD_PARTY_NOTICES.txt
+$releaseFiles = Join-Path $projectRoot "ReleaseFiles"
+$releaseDocs = Join-Path $outputRoot "docs"
+New-Item -ItemType Directory -Path $releaseDocs -Force | Out-Null
+Copy-Item -LiteralPath (Join-Path $releaseFiles "사용방법.txt") -Destination $outputRoot
+Copy-Item -LiteralPath (Join-Path $projectRoot "LICENSE") -Destination (Join-Path $releaseDocs "LICENSE.txt")
+Copy-Item -LiteralPath (Join-Path $releaseFiles "THIRD_PARTY_NOTICES.txt") -Destination $releaseDocs
 
-& python (Join-Path $workspace "tools-src\DreamClubDlcTools\package_release.py") (Join-Path $runtimeRoot "Dlc")
+& python (Join-Path $workspace "tools-src\DreamClubDlcTools\package_release.py") (Join-Path $assetsRoot "Dlc")
 if ($LASTEXITCODE -ne 0) { throw "DLC translation packaging failed." }
 
 $unexpectedAssetFiles = Get-ChildItem -LiteralPath $assetsRoot -Recurse -File |
     Where-Object {
         $_.Extension -ne ".jsonl" -and
+        -not $_.DirectoryName.StartsWith(
+            $toolsRoot, [StringComparison]::OrdinalIgnoreCase) -and
+        -not $_.DirectoryName.StartsWith(
+            $fontsRoot, [StringComparison]::OrdinalIgnoreCase) -and
+        -not $_.DirectoryName.StartsWith(
+            (Join-Path $assetsRoot "Dlc"), [StringComparison]::OrdinalIgnoreCase) -and
         -not $_.FullName.Equals(
             $uiBundleOutput, [StringComparison]::OrdinalIgnoreCase)
     }
@@ -156,7 +167,8 @@ foreach ($asset in Get-ChildItem -LiteralPath $assetsRoot -Recurse -File -Filter
 foreach ($folder in @(
     (Join-Path $outputRoot "Engine"),
     (Join-Path $outputRoot "Tools"),
-    (Join-Path $outputRoot "tools"))) {
+    (Join-Path $outputRoot "tools"),
+    (Join-Path $outputRoot "Runtime"))) {
     if (Test-Path -LiteralPath $folder) {
         throw "Obsolete folder remains in Release output: $folder"
     }

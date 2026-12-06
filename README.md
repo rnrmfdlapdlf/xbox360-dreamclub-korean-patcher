@@ -78,7 +78,7 @@ Copyright (c) 2026 Gideon
 
 취한 상태의 한글에는 Gaegu Regular(400)를 사용하며,없는 글자는 Noto Sans KR Regular(400)로 보완합니다.평상시 경기천년체는 유지합니다.
 
-Gaegu와 Noto Sans KR은 SIL Open Font License 1.1을 따릅니다.라이선스 전문은 배포 폴더의 `Runtime/Fonts/Gaegu-OFL.txt`와 `Runtime/Fonts/NotoSansKR-OFL.txt`에 포함되어 있습니다.
+Gaegu와 Noto Sans KR은 SIL Open Font License 1.1을 따릅니다.라이선스 전문은 배포 폴더의 `docs/THIRD_PARTY_NOTICES.txt`에 포함되어 있습니다.
 
 ### Third-Party Software
 

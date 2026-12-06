@@ -35,7 +35,7 @@ namespace DreamClubKoreanPatcher
         public DlcPatcher(string applicationRoot,Action<string> log)
         {
             this.log=log;
-            string path=Path.Combine(applicationRoot,"Runtime","Dlc","dlc_patch.json");
+            string path=Path.Combine(applicationRoot,"Assets","Dlc","dlc_patch.json");
             bundle=new JavaScriptSerializer {MaxJsonLength=Int32.MaxValue}.Deserialize<DlcBundle>(File.ReadAllText(path,Encoding.UTF8));
             if(bundle.format!="dreamclub-dlc-patch-v1" || bundle.schema_version!=1)throw new InvalidDataException("DLC 번역 데이터 버전이 다릅니다.");
             glyphs=bundle.glyphs.ToDictionary(g=>g.character.Single(),g=>(ushort)((g.lead<<8)|g.trail));
@@ -232,7 +232,7 @@ namespace DreamClubKoreanPatcher
         public static void ApplySharedGlyphProfile(string applicationRoot,string globalMap)
         {
             var json=new JavaScriptSerializer {MaxJsonLength=Int32.MaxValue};
-            string frozen=Path.Combine(applicationRoot,"Runtime","Dlc","glyph_map.json");
+            string frozen=Path.Combine(applicationRoot,"Assets","Dlc","glyph_map.json");
             var expected=json.Deserialize<GlyphDocument>(File.ReadAllText(frozen,Encoding.UTF8));
             var current=json.Deserialize<GlyphDocument>(File.ReadAllText(globalMap,Encoding.UTF8));
             var codes=expected.mappings.ToDictionary(g=>g.character,g=>(g.lead<<8)|g.trail);

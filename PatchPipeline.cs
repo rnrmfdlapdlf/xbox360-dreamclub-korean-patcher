@@ -13,7 +13,7 @@ namespace DreamClubKoreanPatcher
     {
         private readonly string applicationRoot;
         private readonly string assetsRoot;
-        private readonly string runtimeRoot;
+        private readonly string fontsRoot;
         private readonly Action<string> log;
         private readonly Action<int> progress;
         private readonly Action repackStarted;
@@ -27,7 +27,7 @@ namespace DreamClubKoreanPatcher
         {
             this.applicationRoot = applicationRoot;
             assetsRoot = Path.Combine(applicationRoot, "Assets");
-            runtimeRoot = Path.Combine(applicationRoot, "Runtime");
+            fontsRoot = Path.Combine(applicationRoot, "Assets", "Fonts");
             this.log = log;
             this.progress = progress;
             this.repackStarted = repackStarted;
@@ -232,12 +232,12 @@ namespace DreamClubKoreanPatcher
                     unencryptedDefault,
                     Path.Combine(gameRoot, "font00.xpr"),
                     Path.Combine(gameRoot, "font01.xpr"),
-                    Path.Combine(runtimeRoot, "Fonts", "title_Medium.ttf"),
-                    Path.Combine(runtimeRoot, "Fonts", "title_Bold.ttf"),
+                    Path.Combine(fontsRoot, "title_Medium.ttf"),
+                    Path.Combine(fontsRoot, "title_Bold.ttf"),
                     patchedRoot, "font_reference.xex", "--font-map-only", globalMap,
                     "--drunk-fonts",
-                    Path.Combine(runtimeRoot, "Fonts", "Gaegu-Regular.ttf"),
-                    Path.Combine(runtimeRoot, "Fonts", "NotoSansKR-Regular.ttf")
+                    Path.Combine(fontsRoot, "Gaegu-Regular.ttf"),
+                    Path.Combine(fontsRoot, "NotoSansKR-Regular.ttf")
                 });
                 foreach (string fontName in new[] { "font00", "font01" })
                 {
@@ -248,7 +248,7 @@ namespace DreamClubKoreanPatcher
             TimedStep("UI 이미지 교체", () => InvokeHelper("DreamClubUiTexturePatcher.Program", new[]
             {
                 gameRoot,
-                Path.Combine(runtimeRoot, "Fonts", "title_Bold.ttf"),
+                Path.Combine(fontsRoot, "title_Bold.ttf"),
                 patchedRoot,
                 Path.Combine(buildAssets, "ui_previews"),
                 Path.Combine(assetsRoot, "ui_resources.dat")
@@ -318,14 +318,15 @@ namespace DreamClubKoreanPatcher
         private void Repack(string stagingRoot, string outputIso)
         {
             if (repackStarted != null) repackStarted();
-            string exiso = Path.Combine(runtimeRoot, "exiso.exe");
+            string toolsRoot = Path.Combine(assetsRoot, "Tools");
+            string exiso = Path.Combine(toolsRoot, "exiso.exe");
             TimedStep("ISO 만들기", () => RunProcess(exiso,
                 Quote("-q") + " " + Quote("-c") + " " + Quote(stagingRoot) + " " +
-                Quote(outputIso), runtimeRoot, true));
+                Quote(outputIso), toolsRoot, true));
             string listing = null;
             TimedStep("ISO 검증", () => listing = RunProcess(exiso,
                 Quote("-l") + " " + Quote(outputIso),
-                runtimeRoot, true));
+                toolsRoot, true));
             if (listing.IndexOf("default.xex", StringComparison.OrdinalIgnoreCase) < 0)
                 throw new InvalidDataException("완성된 ISO 검증에 실패했습니다.");
         }
